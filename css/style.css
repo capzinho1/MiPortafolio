@@ -1,0 +1,753 @@
+:root {
+    /* PALETA DEEP TEAL */
+    --bg-primary: #10403B;
+    --bg-secondary: #0b2e2a;
+    --bg-surface: #4C5958;
+    --accent-primary: #127369;
+    --accent-secondary: #8AA6A3;
+    --text-primary: #e6e6e6;
+    --text-body: #BFBFBF;
+    --text-muted: #8AA6A3;
+    --border-color: rgba(138, 166, 163, 0.2);
+    --shadow-glow: 0 0 20px rgba(18, 115, 105, 0.4);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; overflow-x: hidden; }
+body { font-family: 'Inter', sans-serif; background: var(--bg-primary); color: var(--text-body); line-height: 1.6; overflow-x: hidden; }
+
+/* FONDOS */
+.animated-bg {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -2; pointer-events: none;
+    background: radial-gradient(circle at 50% 50%, rgba(18, 115, 105, 0.15), transparent 60%);
+}
+.grid-overlay {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -2; pointer-events: none;
+    background-image: linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size: 50px 50px;
+}
+
+/* HEADER */
+/* --- HEADER LIQUID GLASS --- */
+/* --- HEADER LIQUID GLASS --- */
+.header {
+    position: fixed; 
+    top: 0; 
+    left: 0; 
+    right: 0; 
+    height: 70px; 
+    z-index: 1000;
+    
+    /* EFECTO LIQUID GLASS */
+    background: rgba(16, 64, 59, 0.25); /* Color base muy transparente */
+    backdrop-filter: blur(12px) saturate(160%); /* El desenfoque "líquido" */
+    -webkit-backdrop-filter: blur(12px) saturate(160%); /* Para Safari */
+    
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05); /* Borde sutil casi invisible */
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1); /* Sombra suave */
+    
+    display: flex; 
+    align-items: center; 
+    justify-content: center;
+    transition: all 0.4s ease;
+}
+
+/* Estado al hacer Scroll (se vuelve un poco más oscuro pero sigue siendo vidrio) */
+.header.scrolled { 
+    background: rgba(16, 64, 59, 0.6); 
+    backdrop-filter: blur(20px) saturate(180%);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+/* Contenedor de links (Quitamos el fondo gris anterior para limpiar el vidrio) */
+.nav-links { 
+    display: flex; 
+    gap: 10px; 
+    list-style: none; 
+    background: transparent; /* Importante: transparente para que se vea el vidrio del header */
+    padding: 0; 
+    margin: 0;
+}
+
+/* --- BOTONES (SÓLIDOS/DISTINTOS) --- */
+.nav-link { 
+    text-decoration: none; 
+    color: var(--text-muted); 
+    padding: 8px 24px; 
+    border-radius: 50px; /* Forma de píldora más moderna */
+    font-size: 14px; 
+    font-weight: 500; 
+    transition: all 0.3s ease;
+    
+    /* Fondo semi-sólido para que destaquen sobre el vidrio */
+    background: rgba(0, 0, 0, 0.3); 
+    border: 1px solid transparent;
+}
+
+/* Hover y Activo */
+.nav-link:hover { 
+    color: #fff; 
+    background: var(--accent-primary); /* Se llena de color sólido */
+    box-shadow: 0 0 15px rgba(18, 115, 105, 0.4); /* Glow */
+    transform: translateY(-1px);
+}
+
+.nav-link.active { 
+    background: var(--accent-primary); 
+    color: #fff; 
+    box-shadow: 0 0 10px rgba(18, 115, 105, 0.3);
+}
+/* DOT NAV */
+.dot-nav { position: fixed; right: 20px; top: 50%; transform: translateY(-50%); z-index: 100; display: flex; flex-direction: column; gap: 15px; }
+.dot-nav-item { display: flex; align-items: center; cursor: pointer; flex-direction: row-reverse; }
+.dot-nav-dot { width: 12px; height: 12px; border-radius: 50%; background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.1); transition: 0.3s; }
+.dot-nav-item:hover .dot-nav-dot { background: var(--accent-secondary); }
+.dot-nav-item.active .dot-nav-dot { background: var(--accent-primary); transform: scale(1.3); border-color: var(--accent-primary); }
+.dot-nav-label { margin-right: 10px; font-size: 12px; background: rgba(0,0,0,0.8); padding: 4px 8px; border-radius: 4px; opacity: 0; transition: 0.3s; pointer-events: none; color: #fff; }
+.dot-nav-item:hover .dot-nav-label { opacity: 1; transform: translateX(-5px); }
+
+/* LAYOUT */
+.container { max-width: 1400px; margin: 0 auto; padding: 0 30px; }
+.section-block, .contact-block { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; padding: 80px 0; }
+
+/* HERO BLUR SYSTEM */
+.hero {
+    position: relative; min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 120px 0 80px; overflow: hidden;
+}
+.hero-bg-wrapper { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; }
+.hero-bg-img { width: 100%; height: 100%; object-fit: cover; opacity: 0.5; filter: blur(3px); transition: filter 0.1s linear; }
+.hero-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(to bottom, rgba(16, 64, 59, 0.85), var(--bg-primary)); z-index: 1; }
+.hero-content { position: relative; z-index: 2; max-width: 1600px; text-align: center; }
+
+.hero-avatar { width: 140px; height: 140px; border-radius: 50%; margin: 0 auto 25px; background: linear-gradient(135deg, var(--accent-secondary), var(--accent-primary)); padding: 4px; animation: float 6s infinite ease-in-out; }
+.hero-avatar-inner { width: 100%; height: 100%; border-radius: 50%; background: var(--bg-secondary); }
+.hero h1 { font-size: 3.5rem; color: var(--text-primary); margin-bottom: 10px; }
+.hero h2 { font-size: 2.2rem; margin-bottom: 20px; background: linear-gradient(to right, #fff, var(--accent-secondary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.hero-description { font-size: 1.1rem; margin: 0 auto 40px; max-width: 600px; }
+
+@keyframes float { 0%, 100% {transform: translateY(0);} 50% {transform: translateY(-10px);} }
+
+/* CODE WINDOW */
+.code-window { background: rgba(16, 64, 59, 0.8); backdrop-filter: blur(10px); border: 1px solid var(--border-color); border-radius: 12px; max-width: 600px; margin: 0 auto; text-align: left; }
+.code-header { background: rgba(0,0,0,0.2); padding: 10px; display: flex; gap: 6px; }
+.code-dot { width: 10px; height: 10px; border-radius: 50%; background: #555; }
+.code-dot:nth-child(1) { background: #ff5f56; } .code-dot:nth-child(2) { background: #ffbd2e; } .code-dot:nth-child(3) { background: #27c93f; }
+.code-content { padding: 20px; font-family: 'JetBrains Mono', monospace; font-size: 14px; color: var(--text-body); }
+.code-keyword { color: var(--accent-secondary); } .code-string { color: #a5d6ff; } .code-boolean { color: #ffa657; }
+
+/* GRID GENERAL & CARDS */
+.main-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+.card { background: linear-gradient(145deg, rgba(76, 89, 88, 0.3), rgba(16, 64, 59, 0.4)); backdrop-filter: blur(12px); border: 1px solid var(--border-color); border-radius: 16px; padding: 30px; transition: 0.3s; }
+.card:hover { transform: translateY(-4px); border-color: var(--accent-secondary); }
+.card-title { color: var(--text-primary); font-size: 1.5rem; margin-bottom: 20px; border-left: 4px solid var(--accent-primary); padding-left: 15px; }
+
+/* TECH SLIDER */
+.tech-slider { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.tech-slide { width: 55px; height: 55px; background: rgba(16, 64, 59, 0.6); border: 1px solid var(--border-color); border-radius: 10px; display: flex; align-items: center; justify-content: center; transition: 0.3s; }
+.tech-slide:hover { background: var(--accent-primary); transform: scale(1.1); }
+.tech-slide img { width: 28px; height: 28px; object-fit: contain; }
+
+/* TABS */
+.tabs { display: flex; gap: 10px; margin-bottom: 20px; background: rgba(0,0,0,0.2); padding: 5px; border-radius: 10px; }
+.tab-btn { flex: 1; padding: 8px; background: none; border: none; color: var(--text-muted); cursor: pointer; border-radius: 8px; }
+.tab-btn.active { background: rgba(255,255,255,0.1); color: #fff; }
+.tab-content { display: none; font-size: 0.95rem; }
+.tab-content.active { display: block; animation: fadeIn 0.5s; }
+@keyframes fadeIn { from {opacity:0;} to {opacity:1;} }
+
+/* --- CONTACTO PREMIUM --- */
+.contact-block {
+    min-height: 100vh;
+    padding: 100px 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Contenedor Principal (Grid Split) */
+.contact-wrapper {
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 0 30px;
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Mitad Texto, Mitad Form */
+    gap: 60px;
+    align-items: center;
+}
+
+/* Columna Izquierda: Info */
+.contact-title {
+    font-size: 3rem;
+    line-height: 1.1;
+    color: var(--text-primary);
+    margin-bottom: 20px;
+}
+
+.contact-title .highlight {
+    color: var(--accent-primary);
+    background: linear-gradient(120deg, rgba(18, 115, 105, 0.2) 0%, transparent 100%);
+    padding-right: 10px;
+}
+
+.contact-text {
+    color: var(--text-body);
+    font-size: 1.1rem;
+    margin-bottom: 40px;
+    max-width: 450px;
+}
+
+/* Detalles de contacto (Email/Ubicación) */
+.contact-details {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    margin-bottom: 40px;
+}
+
+.detail-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.detail-item .icon {
+    font-size: 1.5rem;
+    background: rgba(255, 255, 255, 0.05);
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+}
+
+.detail-item .label {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.detail-item .value {
+    font-size: 1.1rem;
+    color: var(--text-primary);
+    font-weight: 600;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.detail-item .value:hover {
+    color: var(--accent-primary);
+}
+
+/* Botones Sociales */
+.social-links {
+    display: flex;
+    gap: 15px;
+}
+
+.social-btn {
+    padding: 10px 20px;
+    border: 1px solid var(--border-color);
+    border-radius: 30px;
+    color: var(--text-body);
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+}
+
+.social-btn:hover {
+    border-color: var(--accent-primary);
+    color: var(--accent-primary);
+    background: rgba(18, 115, 105, 0.1);
+    transform: translateY(-2px);
+}
+
+/* --- Columna Derecha: Formulario Glass --- */
+.contact-form-card {
+    background: rgba(16, 64, 59, 0.6);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--border-color);
+    border-radius: 24px;
+    padding: 40px;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Efecto de brillo superior */
+.contact-form-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+}
+
+.input-group {
+    margin-bottom: 20px;
+}
+
+.input-group label {
+    display: block;
+    color: var(--text-primary);
+    font-size: 0.9rem;
+    margin-bottom: 8px;
+    font-weight: 500;
+}
+
+.input-group input, 
+.input-group textarea {
+    width: 100%;
+    padding: 16px;
+    background: rgba(0, 0, 0, 0.2);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    color: #fff;
+    font-family: 'Inter', sans-serif;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+.input-group textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+/* Efecto Focus Elegante */
+.input-group input:focus, 
+.input-group textarea:focus {
+    outline: none;
+    background: rgba(0, 0, 0, 0.3);
+    border-color: var(--accent-primary);
+    box-shadow: 0 0 0 4px rgba(18, 115, 105, 0.15); /* Glow sutil */
+}
+
+/* Botón de Enviar */
+.submit-btn {
+    width: 100%;
+    padding: 18px;
+    background: linear-gradient(135deg, var(--accent-primary), #0e5c54);
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.submit-btn svg {
+    transition: transform 0.3s ease;
+}
+
+.submit-btn:hover {
+    background: linear-gradient(135deg, #15857a, var(--accent-primary));
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(18, 115, 105, 0.4);
+}
+
+.submit-btn:hover svg {
+    transform: translateX(5px) translateY(-5px); /* Efecto de avión despegando */
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .contact-wrapper {
+        grid-template-columns: 1fr; /* Columna única en móvil */
+        gap: 40px;
+    }
+    
+    .contact-info {
+        text-align: center;
+    }
+    
+    .contact-text {
+        margin: 0 auto 40px;
+    }
+    
+    .detail-item {
+        justify-content: center;
+        text-align: left; /* Mantiene alineación interna */
+    }
+    
+    .social-links {
+        justify-content: center;
+    }
+    
+    .contact-title {
+        font-size: 2.2rem;
+    }
+}
+/* RESPONSIVE */
+@media (max-width: 900px) {
+    .main-grid { grid-template-columns: 1fr; }
+    .dot-nav { display: none; }
+    .form-row { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 2.5rem; }
+}
+
+/* Contenedor para separar el botón del texto */
+.about-me .button {
+    margin-top: 24px;
+    display: flex;
+    justify-content: flex-start; /* Cambia a 'center' si lo quieres al medio */
+}
+
+/* Estilo del botón específico para About Me */
+.about-me .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px; /* Espacio entre texto e icono */
+    padding: 12px 28px;
+    
+    /* Gradiente usando tus variables */
+    background: linear-gradient(135deg, var(--accent-secondary), var(--accent-primary));
+    color: #ffffff;
+    
+    text-decoration: none;
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: 0.5px;
+    
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 4px 15px rgba(18, 115, 105, 0.3); /* Sombra Teal */
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Efecto Hover (Al pasar el mouse) */
+.about-me .btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(18, 115, 105, 0.5);
+    filter: brightness(1.1); /* Lo hace un poco más brillante */
+}
+
+/* Agregamos una flecha de descarga con CSS puro */
+.about-me .btn::after {
+    content: "↓";
+    font-size: 16px;
+    font-weight: bold;
+    transition: transform 0.3s ease;
+}
+
+/* Animación de la flecha al hacer hover */
+.about-me .btn:hover::after {
+    transform: translateY(3px);
+}
+
+/* --- ESTILOS PARA LISTA DE CERTIFICACIONES (En About Me) --- */
+.cert-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.cert-item {
+    display: flex;
+    align-items: flex-start; /* Alinea icono arriba si el texto es largo */
+    gap: 12px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(138, 166, 163, 0.1); /* Línea sutil */
+}
+
+/* Quitar borde al último elemento */
+.cert-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.cert-icon {
+    font-size: 1.2rem;
+    line-height: 1;
+    margin-top: 3px; /* Ajuste óptico para alinear con la primera línea de texto */
+    min-width: 24px; /* Evita que se aplaste */
+    text-align: center;
+}
+
+.cert-item div {
+    display: flex;
+    flex-direction: column;
+}
+
+.cert-item strong {
+    color: var(--text-primary);
+    font-weight: 500;
+    font-size: 0.95rem;
+    line-height: 1.4;
+}
+
+.cert-issuer {
+    font-size: 0.8rem;
+    color: var(--accent-secondary); /* Color acento apagado */
+    margin-top: 2px;
+}
+
+/* Ajuste para que los 3 botones de tabs quepan bien */
+.about-me .tabs {
+    gap: 5px; /* Reducir gap si es necesario */
+}
+
+.about-me .tab-btn {
+    padding: 8px 12px; /* Reducir padding horizontal */
+    font-size: 0.9rem; /* Texto un poco más pequeño */
+    white-space: nowrap; /* Evitar que el texto baje de línea */
+}
+
+/* Responsive para móviles muy pequeños */
+@media (max-width: 400px) {
+    .about-me .tabs {
+        flex-direction: column; /* Apilar botones si no caben */
+    }
+    .about-me .tab-btn {
+        width: 100%;
+        text-align: center;
+    }
+}
+
+/* --- CTA BLOCK (Llamada a la Acción) --- */
+.cta-container {
+    margin-top: 60px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    padding-bottom: 40px;
+}
+
+.cta-card {
+    /* Fondo con gradiente profundo y glassmorphism */
+    background: linear-gradient(145deg, rgba(16, 64, 59, 0.6), rgba(7, 34, 31, 0.9));
+    border: 1px solid var(--border-color);
+    border-radius: 24px;
+    padding: 40px 50px;
+    width: 100%;
+    max-width: 900px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+    backdrop-filter: blur(12px);
+}
+
+.cta-content h3 {
+    color: var(--text-primary);
+    font-size: 1.8rem;
+    margin-bottom: 8px;
+    font-weight: 700;
+}
+
+.cta-content p {
+    color: var(--text-body);
+    font-size: 1.05rem;
+    margin: 0;
+    max-width: 450px;
+}
+
+/* Contenedor de Botones */
+.cta-actions {
+    display: flex;
+    gap: 20px;
+}
+
+/* --- ESTILOS DE LOS BOTONES --- */
+
+/* Base para ambos botones */
+.icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 14px 32px;
+    border-radius: 12px;
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 1rem;
+    text-decoration: none;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Animación suave para los iconos */
+.icon-btn svg {
+    transition: transform 0.3s ease;
+}
+
+/* BOTÓN 1: Descargar CV (Primario) */
+.btn-primary {
+    /* Gradiente Teal Vibrante */
+    background: linear-gradient(135deg, var(--accent-primary) 0%, #0e5c54 100%);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    /* Glow (Resplandor) */
+    box-shadow: 0 4px 20px rgba(18, 115, 105, 0.4);
+}
+
+.btn-primary:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 30px rgba(18, 115, 105, 0.6); /* Glow más intenso */
+    filter: brightness(1.1);
+}
+
+.btn-primary:hover svg {
+    transform: translateY(3px); /* La flecha baja */
+}
+
+/* BOTÓN 2: Hablemos (Secundario) */
+.btn-secondary {
+    background: rgba(255, 255, 255, 0.03);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+    backdrop-filter: blur(4px);
+}
+
+.btn-secondary:hover {
+    background: rgba(138, 166, 163, 0.1);
+    border-color: var(--accent-primary);
+    color: #ffffff;
+    transform: translateY(-4px);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+}
+
+.btn-secondary:hover svg {
+    transform: translateX(3px) translateY(-3px); /* El avión despega */
+}
+
+/* --- RESPONSIVE --- */
+@media (max-width: 900px) {
+    .cta-card {
+        flex-direction: column;
+        text-align: center;
+        gap: 30px;
+        padding: 30px;
+    }
+    
+    .cta-actions {
+        flex-direction: column;
+        width: 100%;
+    }
+    
+    .icon-btn {
+        width: 100%; /* Botones anchos en móvil */
+    }
+}
+
+/* --- ANIMACIONES DE TEXTO (SCROLL REVEAL) --- */
+
+/* Clase base: Oculta el elemento y lo baja un poco */
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s cubic-bezier(0.5, 0, 0, 1); /* Suavidad extrema */
+    will-change: opacity, transform; /* Optimización de rendimiento */
+}
+
+/* Clase activa: Devuelve el elemento a su lugar y lo muestra */
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Variación: Aparecer desde la izquierda (para títulos) */
+.reveal-left {
+    opacity: 0;
+    transform: translateX(-30px);
+    transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+}
+
+.reveal-left.active {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* Retrasos para efecto "cascada" (Stagger) */
+.delay-100 { transition-delay: 0.1s; }
+.delay-200 { transition-delay: 0.2s; }
+.delay-300 { transition-delay: 0.3s; }
+.delay-400 { transition-delay: 0.4s; }
+.delay-500 { transition-delay: 0.5s; }
+
+/* --- EFECTO TYPEWRITER (TIPEO) --- */
+
+/* --- EFECTO TYPEWRITER (TIPEO) --- */
+.typewriter-text {
+    font-family: 'JetBrains Mono', monospace; /* Fuente tipo código */
+    color: var(--accent-primary); /* Color verde/teal */
+    font-weight: 600;
+}
+
+.cursor {
+    display: inline-block;
+    width: 10px; /* Ancho del guion bajo */
+    height: 4px; /* Altura del guion bajo (ajusta si lo quieres más grueso) */
+    background-color: var(--accent-primary);
+    animation: blink 1s infinite;
+    margin-left: 2px;
+    vertical-align: middle; /* Alinea el cursor con el texto */
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+/* Ajuste Responsive: Si el nombre es muy largo, que baje el tamaño en móvil */
+@media (max-width: 600px) {
+    h1 {
+        font-size: 2rem !important; /* Texto un poco más pequeño en celular */
+        line-height: 1.3;
+    }
+}
+
+
+/* --- FIX HEADER PARA MÓVIL --- */
+@media (max-width: 768px) {
+    .header {
+        justify-content: flex-start; /* Alineación para permitir scroll */
+        padding: 0; /* Quitamos padding extra del contenedor */
+    }
+
+    .header-nav {
+        width: 100%;
+        overflow-x: auto; /* Habilita scroll horizontal si es necesario */
+        -webkit-overflow-scrolling: touch; /* Suaviza el scroll en iOS */
+        padding: 0 15px; /* Espacio a los lados */
+        
+        /* Ocultar barra de scroll fea pero permitir deslizar */
+        scrollbar-width: none; /* Firefox */
+        -ms-overflow-style: none;  /* IE and Edge */
+    }
+    
+    .header-nav::-webkit-scrollbar {
+        display: none; /* Chrome, Safari, Opera */
+    }
+
+    .nav-links {
+        display: flex;
+        width: max-content; /* Fuerza a que los botones estén en una sola línea */
+        margin: 0 auto; /* Intenta centrar si hay espacio */
+        padding: 15px 0; /* Espacio vertical para que se vea bien */
+    }
+
+    .nav-link {
+        padding: 6px 14px; /* Botones más compactos */
+        font-size: 12px; /* Texto un poco más pequeño */
+        white-space: nowrap; /* Evita que el texto del botón se parta en dos */
+    }
+}

@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nicolás Muñoz - Portafolio</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/projects.css">
+</head>
+<body>
+
+    <div class="animated-bg"></div>
+    <div class="grid-overlay"></div>
+    
+    <header class="header" id="header">
+        <nav class="header-nav">
+            <ul class="nav-links">
+                <li><a href="#hero" class="nav-link active">Inicio</a></li>
+                <li><a href="#tecnologias" class="nav-link">Sobre mi</a></li>
+                <li><a href="#proyectos" class="nav-link">Proyectos</a></li>
+                <li><a href="#contacto" class="nav-link">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+    
+    <div class="dot-nav" id="dotNav">
+        <div class="dot-nav-item active" data-section="hero"><div class="dot-nav-dot"></div><span class="dot-nav-label">Inicio</span></div>
+        <div class="dot-nav-item" data-section="tecnologias"><div class="dot-nav-dot"></div><span class="dot-nav-label">Tecnologías</span></div>
+        <div class="dot-nav-item" data-section="proyectos"><div class="dot-nav-dot"></div><span class="dot-nav-label">Proyectos</span></div>
+        <div class="dot-nav-item" data-section="contacto"><div class="dot-nav-dot"></div><span class="dot-nav-label">Contacto</span></div>
+    </div>
+    
+    <div class="container">
+        
+        <section class="hero" id="hero">
+            <div class="hero-bg-wrapper">
+                <img src="images/tech/hero.png" alt="Background" class="hero-bg-img" id="heroImage">
+                <div class="hero-overlay"></div>
+            </div>
+            <div class="hero-content reveal ">
+                <div class="hero-avatar ">
+
+                    <div class="hero-avatar-inner">
+                        <img src="images/image.png" alt="Nicolás Muñoz" style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;">                        </div>
+                </div>
+                <h1 class="reveal delay-100">
+                    Hola, soy&nbsp;<span id="typewriter" class="typewriter-text"></span><span class="cursor">_</span>
+                </h1>
+                <h2>Desarrollador Web</h2>
+                <p class="hero-description">
+                    Especialista en desarrollo web, móvil e Inteligencia Artificial.
+                    Creando soluciones escalables desde la arquitectura hasta el despliegue.
+                </p>
+                <div class="code-window">
+                    <div class="code-header"><span class="code-dot"></span><span class="code-dot"></span><span class="code-dot"></span></div>
+                    <div class="code-content">
+<span class="code-keyword">const</span> developer = {
+  name: <span class="code-string">"Nicolás Muñoz"</span>,
+  stack: [<span class="code-string">"Next.js"</span>, <span class="code-string">"Flutter"</span>, <span class="code-string">"AI Agents"</span>],
+  status: <span class="code-string">"Building solutions..."</span>
+};
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-block reveal" id="tecnologias">
+            <div class="main-grid">
+                <div class="card">
+                    <h3 class="card-title">Tecnologías y Herramientas</h3>
+                    <div class="tech-slider" id="techSlider">
+                        <div class="tech-slide" title="HTML"><img src="images/tech/html.png" alt="HTML"></div>
+                        <div class="tech-slide" title="CSS"><img src="images/tech/css.png" alt="CSS"></div>
+                        <div class="tech-slide" title="JavaScript"><img src="images/tech/js.png" alt="JavaScript"></div>
+                        <div class="tech-slide" title="TypeScript"><img src="images/tech/typescript.png" alt="TypeScript"></div>
+                        
+                        <div class="tech-slide" title="React"><img src="images/tech/react.png" alt="React"></div>
+                        <div class="tech-slide" title="Next.js"><img src="images/tech/next.png" alt="Next.js"></div>
+                        <div class="tech-slide" title="Flutter"><img src="images/tech/flutter.png" alt="Flutter"></div>
+                        <div class="tech-slide" title="Tailwind CSS"><img src="images/tech/Tailwind_CSS_Logo.svg.png" alt="Tailwind"></div>
+                        
+                        <div class="tech-slide" title="Node.js"><img src="images/tech/nodejs.png" alt="Node.js"></div>
+                        <div class="tech-slide" title="Express"><img src="images/tech/express.png" alt="Express"></div>
+                        <div class="tech-slide" title="Python"><img src="images/tech/python.png" alt="Python"></div>
+                        
+                        <div class="tech-slide" title="PostgreSQL"><img src="images/tech/postgresql.png" alt="PostgreSQL"></div>
+                        <div class="tech-slide" title="Supabase"><img src="images/tech/supabase.png" alt="Supabase"></div>
+                        <div class="tech-slide" title="Docker"><img src="images/tech/docker.png" alt="Docker"></div>
+                        <div class="tech-slide" title="Nginx"><img src="images/tech/nginx.png" alt="Nginx"></div>
+                        
+                        <div class="tech-slide" title="Git"><img src="images/tech/git.png" alt="Git"></div>
+                        <div class="tech-slide" title="JWT"><img src="images/tech/jwt.png" alt="JWT"></div>
+                        <div class="tech-slide" title="OAuth 2.0"><img src="images/tech/Oauth.png" alt="OAuth"></div>
+                        <div class="tech-slide" title="Photoshop"><img src="images/tech/photoshop.png" alt="Photoshop"></div>
+                        <div class="tech-slide" title="Illustrator"><img src="images/tech/illustrator.png" alt="Illustrator"></div>
+                        <div class="tech-slide" title="Figma"><img src="images/tech/figma.png" alt="Figma"></div>
+                        <div class="tech-slide" title="pm2"><img src="images/tech/pm2.png" alt="pm2"></div>
+                        
+                    </div>
+                </div>
+
+                <div class="card about-me reveal">
+                    <h3 class="card-title">Sobre Mí</h3>
+                    <div class="tabs">
+                        <button class="tab-btn active" onclick="switchTab('personal')">Perfil</button>
+                        <button class="tab-btn" onclick="switchTab('experiencia')">Experiencia</button>
+                        <button class="tab-btn" onclick="switchTab('certificaciones')">Certificaciones</button>
+                    </div>
+                    <div id="personal" class="tab-content active">
+                        <h4>Ingeniero en Informática</h4>
+                        <p>Soy desarrollador Full Stack y estudiante de Ingeniería en Informática en INACAP. 
+            Me especializo en crear soluciones digitales que combinan lógica robusta con interfaces atractivas. 
+            Mi enfoque va más allá del código: integro conocimientos de inteligencia artificial, 
+            automatización y diseño para generar valor real en cada proyecto, 
+            asegurando experiencias digitales fascinantes y funcionales.</p>
+
+                    </div>
+             
+
+                    <div id="experiencia" class="tab-content ">
+                        <ul style="list-style: none; display: flex; flex-direction: column; gap: 15px; margin-top: 10px;">
+                            
+                            <li>
+                                <strong style="color:var(--accent-primary)">▹ Desarrollo Web y Móvil Freelance:</strong> 
+                                <span style="display:block; margin-top:4px; font-size: 0.95rem;">
+                                    Creación de aplicaciones multiplataforma a medida, uniendo desarrollo backend/frontend con diseño gráfico UI/UX.
+                                </span>
+                            </li>
+                
+                            <li>
+                                <strong style="color:var(--accent-primary)">▹ Mentoría Académica:</strong> 
+                                <span style="display:block; margin-top:4px; font-size: 0.95rem;">
+                                    Acompañamiento técnico en Proyectos de Título, guiando a estudiantes en arquitectura de software y corrección de código.
+                                </span>
+                            </li>
+                
+                            <li>
+                                <strong style="color:var(--accent-primary)">▹ Soporte TI Integral:</strong> 
+                                <span style="display:block; margin-top:4px; font-size: 0.95rem;">
+                                    Mantenimiento preventivo y correctivo de hardware y software, asegurando la operatividad de la infraestructura tecnológica.
+                                </span>
+                            </li>
+                
+                            <li>
+                                <strong style="color:var(--accent-primary)">▹ Desarrollo de Aplicaciones Móviles:</strong> 
+                                <span style="display:block; margin-top:4px; font-size: 0.95rem;">
+                                    Diseño y construcción de apps nativas e híbridas para Android y iOS, priorizando interfaces intuitivas, alto rendimiento y una experiencia de usuario fluida.
+                                </span>
+                            </li>
+                
+                        </ul>
+                    
+                    </div>
+                    <div id="certificaciones" class="tab-content">
+                        <ul class="cert-list" style="margin-top: 10px;">
+                            <li class="cert-item">
+                                <div><strong>Arquitectura Cloud</strong></div>
+                                <span class="cert-issuer">Inacap - Universidad tecnológica de Chile</span>
+
+                            </li>
+                            <li class="cert-item">
+                                <div><strong>Desarrollador Full Stack</strong></div>
+                                <span class="cert-issuer">Inacap - Universidad tecnológica de Chile</span>
+
+                            </li>
+                            <li class="cert-item">
+                                <div><strong>Diseño y Gestión de Bases de Datos</strong></div>
+                                <span class="cert-issuer">Inacap - Universidad tecnológica de Chile</span>
+
+                            </li>
+                            <li class="cert-item">
+                                <div><strong>Diseño Ágil de Sistemas</strong></div>
+                                <span class="cert-issuer">Inacap - Universidad tecnológica de Chile</span>
+
+                            </li>
+                            <li class="cert-item">
+                                <div>
+                                    <strong>IA y Productividad</strong>
+                                    <span class="cert-issuer">Google - Santander</span>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                </div>
+                
+            </div>
+            <div class="cta-container">
+                <div class="cta-card reveal">
+                    <div class="cta-content">
+                        <h3>¿Listo para colaborar?</h3>
+                        <p>Descarga mi currículum para conocer más detalles o escríbeme directamente.</p>
+                    </div>
+                    
+                    <div class="cta-actions">
+                        <a href="CV_Nicolás_Informatica.pdf" target="_blank" class="btn-primary icon-btn">
+                            <span>Descargar CV</span>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                        </a>
+                        
+                        <a href="#contacto" class="btn-secondary icon-btn">
+                            <span>Hablemos</span>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-block reveal" id="proyectos">
+            <div class="projects-container">
+                <div class="section-header">
+                    <h2 class="section-title">Mis Proyectos</h2>
+                    <p style="color:var(--text-muted); text-align:center;">Haga clic en una tarjeta para ver detalles y mockups.</p>
+                    <br>
+                </div>
+
+                <div class="project-card reveal" data-id="argos">
+                    <div class="card-image">
+                        <img src="images/projects/argos.png" alt="Argos" onerror="this.src='https://placehold.co/600x400/10403B/FFF?text=Argos'">
+                        <div class="card-overlay"><span class="view-btn">Ver Detalles</span></div>
+                    </div>
+                    <div class="card-info">
+                        <h3>ARGOS | Defensa Penal</h3>
+                        <p>Landing Page Informativa</p>
+                        <div class="card-mini-techs">
+                            <img src="images/tech/html.png"> <img src="images/tech/css.png"> <img src="images/tech/js.png" > <img src="images/tech/tailwind.png">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="projects-grid">
+                    <div class="project-card reveal" data-id="autotube">
+                        <div class="card-image">
+                            <img src="images/projects/autotube.png" alt="AutoTubeAI" onerror="this.src='https://placehold.co/600x400/10403B/FFF?text=AutoTubeAI'">
+                            <div class="card-overlay"><span class="view-btn">Ver Detalles</span></div>
+                        </div>
+                        <div class="card-info">
+                            <h3>AutoTubeAI</h3>
+                            <p>YouTube SEO Optimizer</p>
+                            <div class="card-mini-techs">
+                                <img src="images/tech/next.png"><img src="images/tech/deepSeek.png" ><img src="images/tech/youtubeapi.png"> <img src="images/tech/Oauth.png">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="project-card reveal" data-id="citas">
+                        <div class="card-image">
+                            <img src="images/projects/Citas.png" alt="Citas" onerror="this.src='https://placehold.co/600x400/10403B/FFF?text=Sistema+Citas'">
+                            <div class="card-overlay"><span class="view-btn">Ver Detalles</span></div>
+                        </div>
+                        <div class="card-info">
+                            <h3>Gestión Citas</h3>
+                            <p>Sistema Clínico Integral</p>
+                            <div class="card-mini-techs">
+                                <img src="images/tech/next.png">
+                                <img src="images/tech/supabase.png">
+                                <img src="images/tech/rls.png">
+                                <img src="images/tech/tailwind.png">
+                                <img src="images/tech/typescript.png">
+                                <img src="images/tech/javascript.png">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="project-card reveal" data-id="georu_app">
+                        <div class="card-image">
+                            <img src="images/projects/georu-web.png" alt="GeoRu App" onerror="this.src='https://placehold.co/600x400/10403B/FFF?text=GeoRu+App'">
+                            <div class="card-overlay"><span class="view-btn">Ver Detalles</span></div>
+                        </div>
+                        <div class="card-info">
+                            <h3>GeoRu App</h3>
+                            <p>Geolocalización de Transporte Rural</p>
+                            <div class="card-mini-techs">
+                                <img src="images/tech/flutter.png"><img src="images/tech/supabase.png">
+                                <img src="images/tech/jwt.png">
+                                <img src="images/tech/docker.png">
+                                <img src="images/tech/nginx.png">
+                                <img src="images/tech/openstreetmap.png">
+                                <img src="images/tech/nodejs.png">
+                                <img src="images/tech/rls.png">
+                                <img src="images/tech/tailwind.png">
+                                <img src="images/tech/aws.png">
+                                <img src="images/tech/pm2.png">
+                                <img src="images/tech/win.png">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="project-card" data-id="georu_landing">
+                        <div class="card-image">
+                            <img src="images/projects/georu-landing.png" alt="GeoRu Web" onerror="this.src='https://placehold.co/600x400/10403B/FFF?text=GeoRu+Landing'">
+                            <div class="card-overlay"><span class="view-btn">Ver Detalles</span></div>
+                        </div>
+                        <div class="card-info">
+                            <h3>GeoRu Web</h3>
+                            <p>Landing Page Informativa</p>
+                            <div class="card-mini-techs">
+                                <img src="images/tech/react.png"><img src="images/tech/Responsive.png"> <img src="images/tech/typescript.png"> <img src="images/tech/react.png">
+                                <img src="images/tech/tailwind.png"> 
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <section class="contact-block" id="contacto">
+            <div class="contact-wrapper">
+                
+                <div class="contact-info">
+                    <h2 class="contact-title">
+                        Hablemos de tu<br> 
+                        <span id="typewriter-contact" class="typewriter-text"></span><span class="cursor">_</span>
+                    </h2>
+                    <p class="contact-text">
+                        Estoy disponible para nuevos desafíos. Si tienes una idea innovadora, necesitas escalar tu arquitectura actual o quieres hacer crecer tu marca estoy a un mensaje de distancia.
+                    </p>
+                    
+                    <div class="contact-details">
+                        <div class="detail-item">
+                            <span class="icon">✉️</span>
+                            <div>
+                                <span class="label">Escríbeme directamente</span>
+                                <a href="mailto:amunozpincheira@gmail.com" class="value">amunozpincheira@gmail.com</a>
+                            </div>
+                        </div>
+                        <div class="detail-item">
+                            <span class="icon">📍</span>
+                            <div>
+                                <span class="label">Ubicación</span>
+                                <span class="value">Linares, Chile (Remoto)</span>
+                            </div>
+                        </div>
+                        <div class="detail-item">
+                            <span class="icon">📞</span>
+                            <div>
+                                <span class="label">Contacto</span>
+                                <span class="value">+569 2246 5252</span>
+                            </div>
+                        </div>
+                    </div>
+        
+                    <div class="social-links">
+                        <a href="https://www.linkedin.com/in/nicolas-mu%C3%B1oz-pincheira-37ab22364/" class="social-btn">LinkedIn</a>
+                        <a href="https://github.com/capzinho1" class="social-btn">GitHub</a>
+                    </div>
+                </div>
+        
+                <div class="contact-form-card">
+                    <form action="https://formsubmit.co/amunozpincheira@gmail.com" method="POST">
+                        
+                        <input type="hidden" name="_next" value="portfolio.vercel.app">
+                        
+                        <input type="hidden" name="_captcha" value="false">
+                        
+                        <input type="hidden" name="_subject" value="Nuevo contacto desde Portafolio!">
+                
+                        <div class="input-group">
+                            <label>Tu Nombre</label>
+                            <input type="text" name="nombre" placeholder="Ej: Nicolás Muñoz" required>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label>Tu Correo</label>
+                            <input type="email" name="email" placeholder="ejemplo@correo.com" required>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label>Mensaje</label>
+                            <textarea name="mensaje" placeholder="Cuéntame sobre tu proyecto..." required></textarea>
+                        </div>
+                
+                        <button type="submit" class="submit-btn">
+                            <span>Enviar Mensaje</span>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+                        </button>
+                    </form>
+                </div>
+        
+            </div>
+        </section>
+
+    </div>
+
+    <div id="projectModal" class="modal reveal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div class="modal-body">
+                </div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/projects.js"></script>
+</body>
+</html>
